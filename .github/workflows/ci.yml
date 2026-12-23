@@ -1,0 +1,18 @@
+name: TypeScript checks
+on: [push, pull_request]
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - name: Validate test discovery without messaging the live bot
+        run: npx playwright test --list
+# Live WhatsApp runs are intentionally excluded from CI: they require a QR-linked
+# spare account and are constrained by the assignment's message budget.

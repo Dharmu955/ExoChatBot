@@ -1,0 +1,12 @@
+node_modules/
+playwright-report/
+test-results/
+auth.json
+session-storage.json
+.wa-session/
+.env
+.env.*
+!.env.example
+runs/*.json
+runs/*.checks.json
+!runs/.gitkeep

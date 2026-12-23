@@ -1,0 +1,32 @@
+{
+  "name": "exo-magic-box-playwright-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "login": "tsx scripts/login.ts",
+    "test": "playwright test",
+    "test:unit": "tsx tests/recipeFlow.unit.ts && tsx tests/whatsappPage.unit.ts && tsx tests/ollamaJudge.unit.ts && tsx tests/checks.unit.ts && tsx tests/resultAggregator.unit.ts && tsx tests/messageBudget.unit.ts && tsx tests/submissionPackage.unit.ts && tsx tests/testData.unit.ts",
+    "test:case": "tsx scripts/run-test-suite.ts case",
+    "test:all": "tsx scripts/run-test-suite.ts all",
+    "test:p0": "cross-env TEST_PRIORITY=P0 playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "test:repeat-top10": "tsx scripts/run-test-suite.ts top10",
+    "judge": "tsx scripts/judge.ts",
+    "judge:case": "tsx scripts/judge.ts",
+    "judge:calibration": "cross-env JUDGE_CALIBRATION=1 playwright test tests/judge_calibration.spec.ts",
+    "aggregate": "tsx scripts/aggregate-results.ts",
+    "budget": "tsx scripts/message-budget.ts",
+    "submission:zip": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/create-submission.ps1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.0.0",
+    "cross-env": "^7.0.3",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "yaml": "^2.6.0",
+    "dotenv": "^16.4.7"
+  }
+}
