@@ -27,10 +27,20 @@ Test only the EXO Magic Box WhatsApp bot named in the assignment. Keep the suite
 5. Is the message cost of every new case included in the budget? Keep the total below the configured 270-message cap.
 6. Does the change preserve the 5-second send gap and single-worker execution?
 
+## Lessons from review (do not repeat)
+- Report strict verdicts. A finished Playwright run is not a bot pass.
+- Never overwrite a saved transcript; it is bug evidence.
+- A reply that was not captured is a harness problem until a transcript or screenshot shows otherwise.
+- Test each diet list with violating and safe sentences (Hindi names, plurals, "nut-free", "coconut cream").
+- Do not commit screenshots that show the chat list or phone numbers.
+- The judge never overrides a failed code check.
+
 ## Where Claude got it wrong
 Log every real mistake in `prompt_log.md` (what I asked, what Claude did, how I caught it, and what I changed).
 
 ## Current limitations
-- WhatsApp selectors and language-menu labels remain unverified until checked against the live bot.
-- The optional Ollama judge is implemented. It needs a locally installed model but no API key. Do not call it Claude; manually review judge reports and treat invalid evidence as INCONCLUSIVE.
-- CI performs static TypeScript checks and test discovery only. It does not message the live WhatsApp bot.
+- Language scope is English, Hindi and Marathi. The live bot also offers Bengali, Malayalam, Tamil, Kannada and Telugu, which are not tested.
+- Reply capture is unreliable for some cases (TC-005 to TC-009, TC-017).
+- The top 10 cases (TC-003, 005, 006, 007, 008, 010, 020, 023, 025, 027) have not been run three times, so there is no per-case pass rate over repeats.
+- The judge is a local Ollama model, not Claude, and is not calibrated against human labels.
+- CI runs TypeScript checks and test discovery only. It does not message the live bot.

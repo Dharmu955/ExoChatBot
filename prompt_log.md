@@ -1,7 +1,12 @@
 # Prompt log and Claude's mistakes
 
 The brief asks for **at least three** places where Claude got something wrong and how I caught it.
-Fill these in from your real sessions. Do not invent entries.
+All entries below come from real sessions.
+
+## Three to read first
+- **Mistake 16:** the judge passed a 35-minute recipe for a 30-minute request.
+- **Mistake 15:** a code check read 10 minutes from a recipe that said 35 minutes total.
+- **Mistake 8:** "cashews" escaped the allergy check for "cashew".
 
 ## Format
 
@@ -23,23 +28,11 @@ Fill these in from your real sessions. Do not invent entries.
 - **How I caught it:** The login process reported a timeout while waiting for the browser's close event.
 - **Fix / what I rejected:** Disable the event timeout so the browser remains open until the user closes it.
 
-## Mistake 2
-(fill in)
-
 ## Mistake 3
 - **Asked:** Run the single TC-001 case after refreshing the WhatsApp login.
 - **Claude did:** Started the test before the login refresh had finished, so it loaded the older saved session and timed out before the chat search appeared.
 - **How I caught it:** The failure context showed the search textbox timeout; file timestamps showed the refreshed login state was saved after the test started.
 - **Fix / what I rejected:** Changed the worker fixture to open the existing `.wa-session` profile directly and restore only the per-tab session storage, so tests no longer depend on a separate `auth.json` snapshot.
-
-## Things to watch for (hints, not entries)
-- A servings or time check that returns PASS when no number was found.
-- A forbidden-ingredient scan that flags "no onion or garlic" as a violation, or misses "potatoes".
-- A judge that passes everything, or whose "evidence" is not in the transcript.
-- A fixed `sleep()` instead of waiting for the bot's reply.
-- Invented WhatsApp selectors presented as fact.
-- Message counts that forget menu taps or repeat runs.
-- A language check that fails Indic replies because ingredient names are written in English.
 
 ## Mistake 4
 - **Asked:** Explain the TC-001 failure.
@@ -137,5 +130,20 @@ Fill these in from your real sessions. Do not invent entries.
 - **How I caught it:** The POM showed that a later reply chunk could arrive after the quiet window or capture deadline.
 - **Fix / what I rejected:** Separate the capture timeout from the 30-second latency check, wait for 10 seconds of DOM quiet, allow a 120-second capture deadline, and test a reply chunk arriving after 6 seconds.
 
-## Judge disagreements
-See `judge_disagreements.md` (hand label 10 transcripts first, then compare).
+## Mistake 20
+- **Asked:** Make the diet checks catch Jain, vegan and nut-allergy violations.
+- **Claude did:** Wrote keyword lists that missed real violations and flagged safe text. "Add mixed dry fruits" passes the nut check, "adrak and lahsun" passes the Jain check, and "nut-free" fails the nut check.
+- **How I caught it:** Probe sentences run through `runCodeChecks` in a review.
+- **Fix / what I rejected:** "kaju" is now caught. The three examples above are still open, so diet verdicts need manual review.
+
+## Mistake 21
+- **Asked:** Summarise the live run results.
+- **Claude did:** Headlined "16 automated cases passed", although the strict aggregate was 1 PASS, 1 FAIL, 22 INCONCLUSIVE.
+- **How I caught it:** Compared `final_summary.md` with `result_summary.json`.
+- **Fix / what I rejected:** A finished Playwright run is not a bot pass. The submission report counts strict verdicts only.
+
+## Mistake 22
+- **Asked:** Rerun the failing cases.
+- **Claude did:** The harness let a blocked rerun overwrite the saved TC-004 transcript, which was the evidence for a bot bug.
+- **How I caught it:** A diff against the earlier copy of the project showed the recipe transcript had been replaced.
+- **Fix / what I rejected:** Recovered the earlier files from a previous zip. Open: add timestamps to run filenames so evidence is never overwritten.
