@@ -10,3 +10,5 @@ session-storage.json
 runs/*.json
 runs/*.checks.json
 !runs/.gitkeep
+
+runs/*.png
